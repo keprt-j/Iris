@@ -1,0 +1,87 @@
+/* Deuteranopia: SVG feColorMatrix filter injected by content script */
+html[data-va-deuteranopia] {
+  filter: url('#va-deuteranopia-matrix');
+}
+
+/* Better contrast */
+html[data-va-contrast] {
+  filter: contrast(1.25) brightness(1.05);
+}
+
+html[data-va-deuteranopia][data-va-contrast] {
+  filter: url('#va-deuteranopia-matrix') contrast(1.25) brightness(1.05);
+}
+
+html[data-va-contrast] body,
+html[data-va-contrast] p,
+html[data-va-contrast] li,
+html[data-va-contrast] span,
+html[data-va-contrast] div,
+html[data-va-contrast] label,
+html[data-va-contrast] h1,
+html[data-va-contrast] h2,
+html[data-va-contrast] h3,
+html[data-va-contrast] h4,
+html[data-va-contrast] h5,
+html[data-va-contrast] h6 {
+  text-shadow: none !important;
+}
+
+html[data-va-contrast] input,
+html[data-va-contrast] textarea,
+html[data-va-contrast] select,
+html[data-va-contrast] button {
+  border-color: currentColor !important;
+}
+
+/* Link highlighting */
+html[data-va-links] a[href] {
+  outline: 2px solid #005fcc !important;
+  outline-offset: 2px;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+  background-color: rgba(0, 95, 204, 0.08) !important;
+}
+
+html[data-va-links] a[href]:visited {
+  outline-color: #6b2d9e !important;
+}
+
+html[data-va-links] a[href]:focus-visible {
+  outline-width: 3px !important;
+  outline-color: #003d82 !important;
+  box-shadow: 0 0 0 3px rgba(0, 95, 204, 0.35);
+}
+
+/* Error color replacement */
+html[data-va-errors] input:invalid,
+html[data-va-errors] textarea:invalid,
+html[data-va-errors] select:invalid,
+html[data-va-errors] [aria-invalid='true'],
+html[data-va-errors] .error,
+html[data-va-errors] .invalid,
+html[data-va-errors] .field-error,
+html[data-va-errors] .form-error,
+html[data-va-errors] .has-error,
+html[data-va-errors] .is-invalid {
+  border-color: #c45c00 !important;
+  color: #1a1a1a !important;
+  background-color: #fff4e6 !important;
+  outline-color: #c45c00 !important;
+}
+
+html[data-va-errors] .error-message,
+html[data-va-errors] .form-error-message,
+html[data-va-errors] .invalid-feedback,
+html[data-va-errors] .field-error-message {
+  color: #8a3b00 !important;
+  background-color: #fff4e6 !important;
+}
+
+html[data-va-errors] [role='alert'],
+html[data-va-errors] .alert-danger,
+html[data-va-errors] .alert-error {
+  color: #1a1a1a !important;
+  background-color: #fff4e6 !important;
+  border-color: #c45c00 !important;
+}

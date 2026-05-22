@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.{png,ico,icns} binary
+*.{crx,pem} binary
